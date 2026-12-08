@@ -45,7 +45,7 @@ FROM warehouse_stock ws
 JOIN products p ON p.product_id = ws.product_id
 GROUP BY ws.warehouse_id, ws.product_id, p.min_stock_level, p.unit_cost;
 
--- Авто-контроль минимального остатка: позиции ниже порога + рекомендуемый объём дозаказа
+
 CREATE VIEW v_low_stock AS
 SELECT v.warehouse_id,
        w.name AS warehouse_name,
